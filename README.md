@@ -20,3 +20,8 @@ See [docs/architecture.md](docs/architecture.md) for detailed planning and data 
 - Follow the milestone-by-milestone rollout in [docs/implementation_plan.md](docs/implementation_plan.md) to scaffold the chat-first app, wire the knowledge base, and integrate Hevy import/export.
 - Start with local storage and chat commands for goal/equipment editing, then layer in the planner/reviewer loop and Hevy sync with reconciliation.
 - Keep the API key in a local ignored file (e.g., `.env.local`) and treat Hevy as the source of truth for workout logs, using only summaries locally.
+
+## Code scaffold
+- `src/types.ts` defines the shared entities used by the agent (goal, profile, planning state, session plans, Hevy payloads).
+- `src/storage.ts` provides simple JSON-based persistence for the single-user knowledge base plus helpers to update goals and equipment.
+- `src/hevyClient.ts` is a thin wrapper around the Hevy REST API for importing workouts, posting planned sessions, and reconciling completions. Set `HEVY_API_KEY` in `.env.local` at runtime.
